@@ -819,7 +819,7 @@ const main = async (): Promise<void> => {
     const [
         source,
         outputPath = './src/examples.ts',
-        modelsImportPath = './raktoSetuAPI.schemas.js',
+        modelsImportPath = './raktoSetuAPI.schemas',
     ] = process.argv.slice(2)
 
     if (!source) {

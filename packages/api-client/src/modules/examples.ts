@@ -4,7 +4,7 @@
  * Do not edit manually.
  */
 
-import type * as Models from "./teamFlowBillingAPI.schemas.js"
+import type * as Models from "./teamFlowBillingAPI.schemas"
 
 export const MemberResponseExample = {
     id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",

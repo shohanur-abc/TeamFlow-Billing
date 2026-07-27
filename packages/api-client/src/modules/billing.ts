@@ -29,10 +29,10 @@ import type {
     InvoicePageResponse,
     ListInvoicesParams,
     UpcomingInvoiceResponse,
-} from "./teamFlowBillingAPI.schemas.js"
+} from "./teamFlowBillingAPI.schemas"
 
-import { fetcher } from "../fetcher.js"
-import type { ErrorType } from "../fetcher.js"
+import { fetcher } from "../fetcher"
+import type { ErrorType } from "../fetcher"
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1]
 
@@ -188,14 +188,14 @@ export function useGetUpcomingInvoice<
     organizationId: string,
     options: {
         query: Partial<UseQueryOptions<Awaited<ReturnType<typeof getUpcomingInvoice>>, TError, TData>> &
-            Pick<
-                DefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof getUpcomingInvoice>>,
-                    TError,
-                    Awaited<ReturnType<typeof getUpcomingInvoice>>
-                >,
-                "initialData"
-            >
+        Pick<
+            DefinedInitialDataOptions<
+                Awaited<ReturnType<typeof getUpcomingInvoice>>,
+                TError,
+                Awaited<ReturnType<typeof getUpcomingInvoice>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -207,14 +207,14 @@ export function useGetUpcomingInvoice<
     organizationId: string,
     options?: {
         query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof getUpcomingInvoice>>, TError, TData>> &
-            Pick<
-                UndefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof getUpcomingInvoice>>,
-                    TError,
-                    Awaited<ReturnType<typeof getUpcomingInvoice>>
-                >,
-                "initialData"
-            >
+        Pick<
+            UndefinedInitialDataOptions<
+                Awaited<ReturnType<typeof getUpcomingInvoice>>,
+                TError,
+                Awaited<ReturnType<typeof getUpcomingInvoice>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -324,14 +324,14 @@ export function useListInvoices<TData = Awaited<ReturnType<typeof listInvoices>>
     params: undefined | ListInvoicesParams,
     options: {
         query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listInvoices>>, TError, TData>> &
-            Pick<
-                DefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listInvoices>>,
-                    TError,
-                    Awaited<ReturnType<typeof listInvoices>>
-                >,
-                "initialData"
-            >
+        Pick<
+            DefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listInvoices>>,
+                TError,
+                Awaited<ReturnType<typeof listInvoices>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -341,14 +341,14 @@ export function useListInvoices<TData = Awaited<ReturnType<typeof listInvoices>>
     params?: ListInvoicesParams,
     options?: {
         query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listInvoices>>, TError, TData>> &
-            Pick<
-                UndefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listInvoices>>,
-                    TError,
-                    Awaited<ReturnType<typeof listInvoices>>
-                >,
-                "initialData"
-            >
+        Pick<
+            UndefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listInvoices>>,
+                TError,
+                Awaited<ReturnType<typeof listInvoices>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient

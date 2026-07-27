@@ -27,7 +27,7 @@ export default function MembersPage() {
             title="Members"
             description="Add or update members and control who counts toward your monthly plan."
         >
-            <div className="grid gap-4 lg:grid-cols-[0.7fr_1.3fr]">
+            <div className="grid gap-4 lg:grid-cols-[0.7fr_1.3fr] *:min-w-0">
                 <AddMemberCard
                     createMember={b.createMember}
                     email={b.email}
@@ -55,7 +55,7 @@ function AddMemberCard({ createMember, email, name, onEmailChange, onNameChange,
             </CardHeader>
             <CardContent>
                 <form className="space-y-4" onSubmit={onSubmit}>
-                    <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5">
+                    <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
                         <label className="text-sm font-medium">Name</label>
                         <Input
                             value={name}
@@ -91,7 +91,7 @@ function AddMemberCard({ createMember, email, name, onEmailChange, onNameChange,
 
 function MembersTable({ memberData, members, updateStatus }: MembersTableProps) {
     return (
-        <section>
+        <section className="min-w-0">
             <div className="mb-3 flex items-center gap-2">
                 <RiTeamLine className="size-5 text-primary" />
                 <h2 className="text-lg font-semibold">Organization members</h2>
@@ -102,30 +102,26 @@ function MembersTable({ memberData, members, updateStatus }: MembersTableProps) 
                 emptyDescription="Add the organization's first member using the form."
                 errorMessage="Could not load members."
             >
-                <Card>
-                    <CardContent className="p-0">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Status</TableHead>
-                                    <TableHead>Name</TableHead>
-                                    <TableHead>Email</TableHead>
-                                    <TableHead className="text-right">Actions</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {memberData.map((member) => (
-                                    <MemberRow
-                                        key={member.id}
-                                        member={member}
-                                        members={members}
-                                        updateStatus={updateStatus}
-                                    />
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </CardContent>
-                </Card>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Name</TableHead>
+                            <TableHead>Email</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {memberData.map((member) => (
+                            <MemberRow
+                                key={member.id}
+                                member={member}
+                                members={members}
+                                updateStatus={updateStatus}
+                            />
+                        ))}
+                    </TableBody>
+                </Table>
             </Box>
         </section>
     )

@@ -27,10 +27,10 @@ import type {
     InstallAddonResponse,
     InstalledAddonResponse,
     UninstallAddonResponse,
-} from "./teamFlowBillingAPI.schemas.js"
+} from "./teamFlowBillingAPI.schemas"
 
-import { fetcher } from "../fetcher.js"
-import type { ErrorType } from "../fetcher.js"
+import { fetcher } from "../fetcher"
+import type { ErrorType } from "../fetcher"
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1]
 
@@ -94,14 +94,14 @@ export type ListAddonsQueryError = ErrorType<unknown>
 export function useListAddons<TData = Awaited<ReturnType<typeof listAddons>>, TError = ErrorType<unknown>>(
     options: {
         query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listAddons>>, TError, TData>> &
-            Pick<
-                DefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listAddons>>,
-                    TError,
-                    Awaited<ReturnType<typeof listAddons>>
-                >,
-                "initialData"
-            >
+        Pick<
+            DefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listAddons>>,
+                TError,
+                Awaited<ReturnType<typeof listAddons>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -109,14 +109,14 @@ export function useListAddons<TData = Awaited<ReturnType<typeof listAddons>>, TE
 export function useListAddons<TData = Awaited<ReturnType<typeof listAddons>>, TError = ErrorType<unknown>>(
     options?: {
         query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listAddons>>, TError, TData>> &
-            Pick<
-                UndefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listAddons>>,
-                    TError,
-                    Awaited<ReturnType<typeof listAddons>>
-                >,
-                "initialData"
-            >
+        Pick<
+            UndefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listAddons>>,
+                TError,
+                Awaited<ReturnType<typeof listAddons>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -206,14 +206,14 @@ export function useListInstalledAddons<
     organizationId: string,
     options: {
         query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listInstalledAddons>>, TError, TData>> &
-            Pick<
-                DefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listInstalledAddons>>,
-                    TError,
-                    Awaited<ReturnType<typeof listInstalledAddons>>
-                >,
-                "initialData"
-            >
+        Pick<
+            DefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listInstalledAddons>>,
+                TError,
+                Awaited<ReturnType<typeof listInstalledAddons>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -225,14 +225,14 @@ export function useListInstalledAddons<
     organizationId: string,
     options?: {
         query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listInstalledAddons>>, TError, TData>> &
-            Pick<
-                UndefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listInstalledAddons>>,
-                    TError,
-                    Awaited<ReturnType<typeof listInstalledAddons>>
-                >,
-                "initialData"
-            >
+        Pick<
+            UndefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listInstalledAddons>>,
+                TError,
+                Awaited<ReturnType<typeof listInstalledAddons>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient

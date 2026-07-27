@@ -34,7 +34,11 @@ async function bootstrap(): Promise<void> {
         operationIdFactory: (_controllerKey, methodKey) => methodKey,
     });
     SwaggerModule.setup('api/docs', app, document, {
-        jsonDocumentUrl: 'api/docs-json',
+        customCssUrl: 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.min.css',
+        customJs: [
+            'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js',
+            'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-standalone-preset.js',
+        ],
     });
 
     await app.listen(Number(process.env.PORT ?? 5000));
