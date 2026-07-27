@@ -4,14 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": {
-      "development": "./src/modules/index.ts",
-      "default": "./dist/src/modules/index.js"
-    },
-    "./fetcher": {
-      "development": "./src/fetcher.ts",
-      "default": "./dist/src/fetcher.js"
-    }
+    ".": "./src/modules/index.ts",
+    "./fetcher": "./src/fetcher.ts"
   },
   "scripts": {
     "generate": "bash scripts/generate.sh",

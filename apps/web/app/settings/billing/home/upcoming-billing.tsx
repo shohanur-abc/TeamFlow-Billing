@@ -16,7 +16,7 @@ export function UpcomingBillingSection() {
     return (
         <Box query={b.upcoming} errorMessage="Could not load the upcoming invoice.">
             <BillingMetrics preview={b.preview} />
-            <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="mt-4 grid gap-4 @lg:grid-cols-[1.2fr_0.8fr] *:min-w-0">
                 <UpcomingInvoiceCard
                     generate={b.generate}
                     isSubscriptionCanceled={b.isSubscriptionCanceled}

@@ -6,7 +6,7 @@ SPEC_URL="$1"
 pnpm exec tsx scripts/generate-openapi-examples.ts \
   "$SPEC_URL" \
   "./src/modules/examples.ts" \
-  "./teamFlowBillingAPI.schemas.js"
+  "./teamFlowBillingAPI.schemas"
 # pnpm exec tsx scripts/unwrap-envelope-types.ts
 
 {
@@ -18,7 +18,7 @@ pnpm exec tsx scripts/generate-openapi-examples.ts \
     fi
     printf '%s\n' "${file%.ts}"
   done | sort | while read -r module; do
-    echo "export * from './${module}.js'"
+    echo "export * from './${module}'"
   done
 } > ./src/modules/index.ts
 

@@ -28,10 +28,10 @@ import type {
     MemberResponse,
     UpdateMemberStatusRequest,
     UpdateMemberStatusResponse,
-} from "./teamFlowBillingAPI.schemas.js"
+} from "./teamFlowBillingAPI.schemas"
 
-import { fetcher } from "../fetcher.js"
-import type { ErrorType } from "../fetcher.js"
+import { fetcher } from "../fetcher"
+import type { ErrorType } from "../fetcher"
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1]
 
@@ -99,14 +99,14 @@ export function useListMembers<TData = Awaited<ReturnType<typeof listMembers>>, 
     organizationId: string,
     options: {
         query: Partial<UseQueryOptions<Awaited<ReturnType<typeof listMembers>>, TError, TData>> &
-            Pick<
-                DefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listMembers>>,
-                    TError,
-                    Awaited<ReturnType<typeof listMembers>>
-                >,
-                "initialData"
-            >
+        Pick<
+            DefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listMembers>>,
+                TError,
+                Awaited<ReturnType<typeof listMembers>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient
@@ -115,14 +115,14 @@ export function useListMembers<TData = Awaited<ReturnType<typeof listMembers>>, 
     organizationId: string,
     options?: {
         query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof listMembers>>, TError, TData>> &
-            Pick<
-                UndefinedInitialDataOptions<
-                    Awaited<ReturnType<typeof listMembers>>,
-                    TError,
-                    Awaited<ReturnType<typeof listMembers>>
-                >,
-                "initialData"
-            >
+        Pick<
+            UndefinedInitialDataOptions<
+                Awaited<ReturnType<typeof listMembers>>,
+                TError,
+                Awaited<ReturnType<typeof listMembers>>
+            >,
+            "initialData"
+        >
         request?: SecondParameter<typeof fetcher>
     },
     queryClient?: QueryClient

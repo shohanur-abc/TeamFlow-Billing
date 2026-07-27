@@ -14,7 +14,7 @@ export default function BillingLayout({ children }: { children: React.ReactNode 
     const header = useHeaderStore((state) => state.header)
 
     return (
-        <main className="min-h-screen bg-muted/20">
+        <main className="@container min-h-screen bg-muted/20">
             <PageHeaderView {...header} />
             <DashboardTabs tabs={billingTabs} fallback="/settings/billing" />
             {children}
