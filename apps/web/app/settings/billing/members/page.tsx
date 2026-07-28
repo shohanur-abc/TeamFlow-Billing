@@ -55,7 +55,7 @@ function AddMemberCard({ createMember, email, name, onEmailChange, onNameChange,
             </CardHeader>
             <CardContent>
                 <form className="space-y-4" onSubmit={onSubmit}>
-                    <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+                    <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5">
                         <label className="text-sm font-medium">Name</label>
                         <Input
                             value={name}
@@ -91,7 +91,7 @@ function AddMemberCard({ createMember, email, name, onEmailChange, onNameChange,
 
 function MembersTable({ memberData, members, updateStatus }: MembersTableProps) {
     return (
-        <section className="min-w-0">
+        <section>
             <div className="mb-3 flex items-center gap-2">
                 <RiTeamLine className="size-5 text-primary" />
                 <h2 className="text-lg font-semibold">Organization members</h2>
